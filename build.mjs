@@ -3,7 +3,9 @@
 import { readFile, writeFile, mkdir, cp, readdir, rm } from "node:fs/promises";
 import { dirname } from "node:path";
 
-const SITE = "https://updatealready.app";
+const SITE = "https://www.updatealready.app"; // the domain Vercel serves (updatealready.app redirects here)
+// Google Search Console: paste the content value of its "HTML tag" verification here, then rebuild and deploy.
+const GOOGLE_SITE_VERIFICATION = "";
 // Support address shown on Support, Delete account and in the footer (stores require a way to reach you). Empty = left out.
 const SUPPORT_EMAIL = "";
 const PAGES = {
@@ -24,13 +26,23 @@ const PAGES = {
   404: { path: "/404", title: "Page not found · UpdateAlready", description: "This page does not exist." },
 };
 const NAV = [["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "Features"], ["/subu", '<img src="/assets/subu.svg" alt="" width="20" height="20" class="nav-subu">SUBU'], ["/privacy", "Privacy"], ["/support", "Support"]];
+const LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${SITE}/#org`, name: "Scicatalyst Studios", url: SITE, logo: `${SITE}/assets/apple-touch-icon.png` },
+    { "@type": "WebSite", "@id": `${SITE}/#site`, name: "UpdateAlready", url: SITE, publisher: { "@id": `${SITE}/#org` } },
+    { "@type": "SoftwareApplication", name: "UpdateAlready", url: SITE, applicationCategory: "ProductivityApplication", operatingSystem: "Windows, macOS, iPadOS, Android",
+      description: "A task app where every update becomes a version you can branch, compare, merge and finalize. Pages, canvas, tables and LaTeX on one history, stored on your device and encrypted.",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${SITE}/#org` } },
+  ],
+};
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const brand = `<img src="/assets/mark.svg" alt="" width="36" height="36"><span><strong>Update</strong>Already</span>`;
 const list = (links) => `<ul>${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul>`;
 
 const layout = (key, body) => {
   const page = PAGES[key];
-  const url = `${SITE}${page.path === "/" ? "" : page.path}`;
+  const url = `${SITE}${page.path}`;
   const nav = NAV.map(([href, label]) => `<li><a href="${href}"${href === page.path ? ' aria-current="page"' : ""}>${label}</a></li>`).join("");
   const email = SUPPORT_EMAIL ? `<p><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p>` : "";
   const note = key === "index" ? `<div class="site-note"><div class="w-wrap"><span>Coming soon to the Microsoft Store, Mac App Store, App Store and Google Play</span><span aria-hidden="true">·</span><a href="#download">Free during the beta →</a></div></div>\n` : "";
@@ -47,6 +59,7 @@ const layout = (key, body) => {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/assets/og.png">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="UpdateAlready">${key === "404" ? '\n<meta name="robots" content="noindex">' : ""}${GOOGLE_SITE_VERIFICATION && key === "index" ? `\n<meta name="google-site-verification" content="${esc(GOOGLE_SITE_VERIFICATION)}">` : ""}${key === "index" ? `\n<script type="application/ld+json">${JSON.stringify(LD)}</script>` : ""}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b0c">
 <meta name="color-scheme" content="dark">
@@ -92,4 +105,7 @@ for (const key of Object.keys(PAGES)) {
 await cp("assets", "public/assets", { recursive: true });
 await cp("site.css", "public/site.css");
 for (const file of await readdir("root")) await cp(`root/${file}`, `public/${file}`);
+const urls = Object.entries(PAGES).filter(([k]) => k !== "404").map(([, p]) => `${SITE}${p.path === "/" ? "/" : p.path}`);
+await writeFile("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+await writeFile("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built ${Object.keys(PAGES).length} pages into public/`);
