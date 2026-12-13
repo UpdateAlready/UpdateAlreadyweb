@@ -1,24 +1,36 @@
 // Builds updatealready.app into public/: every page in src/ gets the shared header, footer and metadata.
 // No dependencies.
 import { readFile, writeFile, mkdir, cp, readdir, rm } from "node:fs/promises";
+import { dirname } from "node:path";
 
 const SITE = "https://updatealready.app";
-// Support address shown on Support and Delete account (stores require a way to reach you). Empty = those lines are left out.
+// Support address shown on Support, Delete account and in the footer (stores require a way to reach you). Empty = left out.
 const SUPPORT_EMAIL = "";
 const PAGES = {
-  index: { path: "/", title: "UpdateAlready — every update to your work, kept as a version", description: "UpdateAlready saves each update to a task as a version you can compare, branch, merge and finish. For Windows and Mac, with iPad and Android tablets." },
+  index: { path: "/", title: "UpdateAlready — your work, versioned", description: "UpdateAlready saves each update to a task as a version you can compare, branch, merge and finalize. For Windows and Mac, with iPad and Android tablets." },
+  "features/versions": { path: "/features/versions", title: "Version history · UpdateAlready", description: "Every update becomes a version: branch, connect, merge and see the whole story as a map." },
+  "features/canvas": { path: "/features/canvas", title: "Canvas & presentations · UpdateAlready", description: "An open canvas next to your version history, and presentations straight from it." },
+  "features/planning": { path: "/features/planning", title: "Tasks & planning · UpdateAlready", description: "Upcoming, schedules with your calendars, and focus sessions." },
+  "features/pages": { path: "/features/pages", title: "Pages, tables & documents · UpdateAlready", description: "Pages with live data tables, statistics and graphs, and documents you can read and annotate." },
+  "features/teams": { path: "/features/teams", title: "Teams · UpdateAlready", description: "Optional team sync: share only the projects you choose." },
+  "features/privacy": { path: "/features/privacy", title: "Privacy & personalisation · UpdateAlready", description: "An encrypted vault on your device, an optional password, and a workspace that looks the way you like." },
   privacy: { path: "/privacy", title: "Privacy · UpdateAlready", description: "What stays on your device, what leaves it and when." },
   terms: { path: "/terms", title: "Terms · UpdateAlready", description: "The terms for using UpdateAlready." },
   support: { path: "/support", title: "Support · UpdateAlready", description: "Get help with UpdateAlready." },
   "delete-account": { path: "/delete-account", title: "Delete your account · UpdateAlready", description: "How to delete your UpdateAlready team account and its data." },
   404: { path: "/404", title: "Page not found · UpdateAlready", description: "This page does not exist." },
 };
-const NAV = [["/#how", "How it works", "optional"], ["/privacy", "Privacy"], ["/support", "Support"]];
+const NAV = [["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "Features"], ["/privacy", "Privacy"], ["/support", "Support"]];
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const brand = `<img src="/assets/mark.svg" alt="" width="36" height="36"><span><strong>Update</strong>Already</span>`;
+const list = (links) => `<ul>${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul>`;
 
 const layout = (key, body) => {
   const page = PAGES[key];
-  const nav = NAV.map(([href, label, cls]) => `<a href="${href}"${cls ? ` class="${cls}"` : ""}${href === page.path ? ' aria-current="page"' : ""}>${label}</a>`).join("");
+  const url = `${SITE}${page.path === "/" ? "" : page.path}`;
+  const nav = NAV.map(([href, label]) => `<li><a href="${href}"${href === page.path ? ' aria-current="page"' : ""}>${label}</a></li>`).join("");
+  const email = SUPPORT_EMAIL ? `<p><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p>` : "";
+  const note = key === "index" ? `<div class="site-note"><div class="w-wrap"><span>Coming soon to the Microsoft Store, Mac App Store, App Store and Google Play</span><span aria-hidden="true">·</span><a href="#download">Free during the beta →</a></div></div>\n` : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,33 +38,40 @@ const layout = (key, body) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
-<link rel="canonical" href="${SITE}${page.path === "/" ? "" : page.path}">
+<link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
-<meta property="og:url" content="${SITE}${page.path === "/" ? "" : page.path}">
+<meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/assets/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f7f3">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap">
-<a class="brand" href="/" aria-label="UpdateAlready home"><img src="/assets/mark.svg" alt="" width="30" height="30"><span class="word"><strong>Update</strong><span>Already</span></span></a>
-<nav class="site-nav" aria-label="Main">${nav}</nav>
-</div></header>
+${note}<header class="site-header"><nav aria-label="Main" class="w-wrap">
+<a class="brand" href="/" aria-label="UpdateAlready home">${brand}</a>
+<ul class="site-links">${nav}</ul>
+<a href="/#download" class="w-pill w-pill-orange site-cta">Get the app</a>
+</nav></header>
 <main id="main">
 ${body.trim()}
 </main>
-<footer class="site-footer"><div class="wrap">
-<span>© ${new Date().getFullYear()} UpdateAlready</span>
-<nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="/delete-account">Delete account</a></nav>
-</div></footer>
+<footer class="site-footer">
+<div class="w-wrap cols">
+<div class="about"><a class="brand" href="/">${brand}</a><p>Your work, versioned. On your own device, encrypted.</p>${email}</div>
+<nav aria-label="Product"><p class="w-mono">//01 Product</p>${list([["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "All features"], ["/#download", "Get the app"]])}</nav>
+<nav aria-label="Legal"><p class="w-mono">//02 Legal</p>${list([["/privacy", "Privacy"], ["/terms", "Terms"], ["/delete-account", "Delete account"]])}</nav>
+<nav aria-label="Help"><p class="w-mono">//03 Help</p>${list([["/support", "Support"], ["/#faq", "FAQ"]])}</nav>
+</div>
+<div class="w-wrap base"><span>© ${new Date().getFullYear()} UpdateAlready</span><span>UpdateAlready is free during the beta.</span></div>
+</footer>
 </body>
 </html>
 `;
@@ -62,7 +81,9 @@ await rm("public", { recursive: true, force: true });
 await mkdir("public", { recursive: true });
 for (const key of Object.keys(PAGES)) {
   const email = SUPPORT_EMAIL ? `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>` : "";
-  const body = (await readFile(`src/${key}.html`, "utf8")).replace(/<!--if-email-->([\s\S]*?)<!--end-email-->/g, (_, part) => (email ? part.replace(/\{email\}/g, email) : ""));
+  let body = (await readFile(`src/${key}.html`, "utf8")).replace(/<!--if-email-->([\s\S]*?)<!--end-email-->/g, (_, part) => (email ? part.replace(/\{email\}/g, email) : ""));
+  if (key.startsWith("features/")) body = `<div class="f-page">\n<div class="f-wrap" style="padding-top: 32px"><a class="f-jump" href="/#features">← All features</a></div>\n${body}\n</div>`;
+  await mkdir(dirname(`public/${key}.html`), { recursive: true });
   await writeFile(`public/${key}.html`, layout(key, body));
 }
 await cp("assets", "public/assets", { recursive: true });
