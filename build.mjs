@@ -15,6 +15,8 @@ const PAGES = {
   "features/teams": { path: "/features/teams", title: "Teams · UpdateAlready", description: "Optional team sync: share only the projects you choose." },
   "features/privacy": { path: "/features/privacy", title: "Privacy & personalisation · UpdateAlready", description: "An encrypted vault on your device, an optional password, and a workspace that looks the way you like." },
   subu: { path: "/subu", title: "Meet SUBU, your assistant · UpdateAlready", description: "SUBU, the assistant inside UpdateAlready: ask about your work, learn the app, plan your day and approve suggested changes." },
+  widgets: { path: "/widgets", title: "Widgets · UpdateAlready", description: "Widgets sit beside your work in UpdateAlready. The Focus timer is the first, and more widgets are coming." },
+  faq: { path: "/faq", title: "Questions and answers · UpdateAlready", description: "Answers about UpdateAlready: getting started, version history, where your data lives, SUBU and teams." },
   privacy: { path: "/privacy", title: "Privacy · UpdateAlready", description: "What stays on your device, what leaves it and when." },
   terms: { path: "/terms", title: "Terms · UpdateAlready", description: "The terms for using UpdateAlready." },
   support: { path: "/support", title: "Support · UpdateAlready", description: "Get help with UpdateAlready." },
@@ -67,11 +69,11 @@ ${body.trim()}
 <footer class="site-footer">
 <div class="w-wrap cols">
 <div class="about"><a class="brand" href="/">${brand}</a><p>Your work, versioned. On your own device, encrypted.</p>${email}</div>
-<nav aria-label="Product"><p class="w-mono">01 Product</p>${list([["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "All features"], ["/subu", "Meet SUBU"], ["/#download", "Get the app"]])}</nav>
+<nav aria-label="Product"><p class="w-mono">01 Product</p>${list([["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "All features"], ["/subu", "Meet SUBU"], ["/widgets", "Widgets"], ["/#download", "Get the app"]])}</nav>
 <nav aria-label="Legal"><p class="w-mono">02 Legal</p>${list([["/privacy", "Privacy"], ["/terms", "Terms"], ["/delete-account", "Delete account"]])}</nav>
-<nav aria-label="Help"><p class="w-mono">03 Help</p>${list([["/support", "Support"], ["/#faq", "FAQ"]])}</nav>
+<nav aria-label="Help"><p class="w-mono">03 Help</p>${list([["/support", "Support"], ["/faq", "FAQ"]])}</nav>
 </div>
-<div class="w-wrap base"><span>© ${new Date().getFullYear()} UpdateAlready</span><span>UpdateAlready is free during the beta.</span></div>
+<div class="w-wrap base"><span>© ${new Date().getFullYear()} Scicatalyst Studios</span><span>UpdateAlready is free during the beta.</span></div>
 </footer>
 </body>
 </html>
