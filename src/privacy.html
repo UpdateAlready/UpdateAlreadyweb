@@ -1,0 +1,28 @@
+<div class="wrap doc">
+<h1>Privacy</h1>
+<p><em>Beta version · last updated December 2026 · draft, to be reviewed before a public launch</em></p>
+<p>UpdateAlready is built to keep your work on your computer. This page explains what stays local, what leaves your computer, and when.</p>
+<h2>Stays on your computer</h2>
+<ul>
+<li>Tasks, versions, pages, canvas notes, documents you open, focus sessions, drafts and settings.</li>
+<li>They are stored in an encrypted vault (AES-256-GCM). The key is protected by your operating system, and optionally by your own password.</li>
+<li>AI provider keys and connected-folder paths are kept in separate, OS-protected files and are never synced or included in backups.</li>
+<li>Image safety check: before a shared project is uploaded, its images are checked for nudity by a model that runs on your computer. Images are never sent anywhere to be checked.</li>
+<li>The people you block and the messages you hide are stored only on your computer. The people you block are not told.</li>
+</ul>
+<h2>Leaves your computer only when you turn something on</h2>
+<table><thead><tr><th>Feature</th><th>What is sent</th><th>To whom</th></tr></thead><tbody><tr><td>Team sync</td><td>The projects you choose to share: their tasks, versions, project pages and chat. Private pages, drafts, canvas and focus data stay local.</td><td>The Supabase project that runs your team space. Your teammates in that project can read it.</td></tr><tr><td>Weather &amp; daylight</td><td>Your location, only after you choose it: approximate (rounded to about 10 km, the default) or precise (about 1 m) if you pick Precise in Settings; or a city you pick</td><td>Open-Meteo (forecast) and GeoNames (city search)</td></tr><tr><td>Calendar subscriptions</td><td>A request for the calendar address you paste</td><td>Apple, Google, Microsoft or whoever hosts that calendar</td></tr><tr><td>Assistant, AI summary, rewrite</td><td>The context shown before you allow it (task titles, dates, statuses, latest version titles and next steps; or the page text you chose)</td><td>The AI provider whose key you added (for example Anthropic, OpenAI, Google or xAI), or a model on your own computer</td></tr><tr><td>SUBU, the assistant on your computer</td><td>Nothing about your work. When you click Set up, SUBU&#x27;s two model files are downloaded once (the downloadable Mac version also fetches its engine); like any download, the host sees your IP address. Mac App Store version: SUBU uses Apple Intelligence on your Mac and downloads nothing.</td><td>Hugging Face (model files) and GitHub (Mac engine). Your tasks never leave your computer.</td></tr><tr><td>MCP server</td><td>Whatever an app you connected asks for through the tools you enabled</td><td>That app, on your computer only (127.0.0.1)</td></tr><tr><td>Slack, GitLab, GitHub</td><td>The message or request you send</td><td>That service</td></tr><tr><td>Reports (when you report someone or something)</td><td>What you report (a person, or a short excerpt of a message, comment or page title), the reason and any details you add, and your account</td><td>The owner and admins of that shared project, and the UpdateAlready team, so they can review it. The person you report is not told who reported them.</td></tr><tr><td>Crash reports (off by default)</td><td>App version, operating system and the error message, with file paths, emails, links and long IDs removed. Never your content.</td><td>The UpdateAlready team&#x27;s Supabase project; kept for 90 days</td></tr><tr><td>Anonymous usage (off by default, shown only when the app is set up for it)</td><td>A random install ID, app version, operating system and short event names such as &quot;view opened: Calendar&quot; or &quot;update saved&quot;. Never task names, text, emails or files.</td><td>PostHog (EU servers), without person profiles</td></tr><tr><td>Feedback</td><td>Only what you write, plus technical details if you leave that box ticked</td><td>Sent by your own email app to the support address</td></tr></tbody></table>
+<h2>Not collected</h2>
+<p>No advertising and no tracking across apps or websites. No analytics unless you turn on anonymous usage above. No account is needed to use UpdateAlready on its own.</p>
+<h2>iPad and Android tablets</h2>
+<p>The tablet apps keep your workspace on the device, encrypted in the app&#x27;s own storage. It is not included in iCloud or Google backups, so uninstalling the app deletes it; export a backup first if you want to keep it. Team sync, SUBU, LaTeX and connected folders are only in the desktop app for now, so the tablet apps send nothing except the weather requests above, if you turn weather on.</p>
+<h2>Your choices</h2>
+<ul>
+<li>Turn crash reports on or off in Settings → General.</li>
+<li>Turn anonymous usage sharing on or off in Settings → General.</li>
+<li>Stop team sync, remove a shared project, or delete your team account from Teams → Online sync → Delete account. Deleting the account removes it and the shared projects only you belong to; projects on your computer stay.</li>
+<li>Export an encrypted backup, or delete everything by uninstalling and removing the app&#x27;s data folder.</li>
+</ul>
+<h2>Contact</h2>
+<p>Questions about privacy: see Settings → General → Send feedback.</p>
+</div>
