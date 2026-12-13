@@ -14,13 +14,14 @@ const PAGES = {
   "features/pages": { path: "/features/pages", title: "Pages, tables & documents · UpdateAlready", description: "Pages with live data tables, statistics and graphs, and documents you can read and annotate." },
   "features/teams": { path: "/features/teams", title: "Teams · UpdateAlready", description: "Optional team sync: share only the projects you choose." },
   "features/privacy": { path: "/features/privacy", title: "Privacy & personalisation · UpdateAlready", description: "An encrypted vault on your device, an optional password, and a workspace that looks the way you like." },
+  subu: { path: "/subu", title: "Meet SUBU, your assistant · UpdateAlready", description: "SUBU, the assistant inside UpdateAlready: ask about your work, learn the app, plan your day and approve suggested changes." },
   privacy: { path: "/privacy", title: "Privacy · UpdateAlready", description: "What stays on your device, what leaves it and when." },
   terms: { path: "/terms", title: "Terms · UpdateAlready", description: "The terms for using UpdateAlready." },
   support: { path: "/support", title: "Support · UpdateAlready", description: "Get help with UpdateAlready." },
   "delete-account": { path: "/delete-account", title: "Delete your account · UpdateAlready", description: "How to delete your UpdateAlready team account and its data." },
   404: { path: "/404", title: "Page not found · UpdateAlready", description: "This page does not exist." },
 };
-const NAV = [["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "Features"], ["/privacy", "Privacy"], ["/support", "Support"]];
+const NAV = [["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "Features"], ["/subu", '<img src="/assets/subu.svg" alt="" width="20" height="20" class="nav-subu">SUBU'], ["/privacy", "Privacy"], ["/support", "Support"]];
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const brand = `<img src="/assets/mark.svg" alt="" width="36" height="36"><span><strong>Update</strong>Already</span>`;
 const list = (links) => `<ul>${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul>`;
@@ -66,9 +67,9 @@ ${body.trim()}
 <footer class="site-footer">
 <div class="w-wrap cols">
 <div class="about"><a class="brand" href="/">${brand}</a><p>Your work, versioned. On your own device, encrypted.</p>${email}</div>
-<nav aria-label="Product"><p class="w-mono">//01 Product</p>${list([["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "All features"], ["/#download", "Get the app"]])}</nav>
-<nav aria-label="Legal"><p class="w-mono">//02 Legal</p>${list([["/privacy", "Privacy"], ["/terms", "Terms"], ["/delete-account", "Delete account"]])}</nav>
-<nav aria-label="Help"><p class="w-mono">//03 Help</p>${list([["/support", "Support"], ["/#faq", "FAQ"]])}</nav>
+<nav aria-label="Product"><p class="w-mono">01 Product</p>${list([["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "All features"], ["/subu", "Meet SUBU"], ["/#download", "Get the app"]])}</nav>
+<nav aria-label="Legal"><p class="w-mono">02 Legal</p>${list([["/privacy", "Privacy"], ["/terms", "Terms"], ["/delete-account", "Delete account"]])}</nav>
+<nav aria-label="Help"><p class="w-mono">03 Help</p>${list([["/support", "Support"], ["/#faq", "FAQ"]])}</nav>
 </div>
 <div class="w-wrap base"><span>© ${new Date().getFullYear()} UpdateAlready</span><span>UpdateAlready is free during the beta.</span></div>
 </footer>
