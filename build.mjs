@@ -18,6 +18,7 @@ const PAGES = {
   "features/privacy": { path: "/features/privacy", title: "Privacy & personalisation · UpdateAlready", description: "An encrypted vault on your device, an optional password, and a workspace that looks the way you like." },
   subu: { path: "/subu", title: "Meet SUBU, your assistant · UpdateAlready", description: "SUBU, the assistant inside UpdateAlready: ask about your work, learn the app, plan your day and approve suggested changes." },
   widgets: { path: "/widgets", title: "Widgets · UpdateAlready", description: "Widgets sit beside your work in UpdateAlready. The Focus timer is the first, and more widgets are coming." },
+  enterprise: { path: "/enterprise", title: "UpdateAlready for Enterprise", description: "Version history for every team in the company: your own server, single sign-on, guests and private sections, an audit log, an API, and the apps your teams already use." },
   help: { path: "/help", title: "Help centre · UpdateAlready", description: "Step-by-step help for UpdateAlready: tasks and versions, task views, planning, pages and wiki, canvas, teams, import, Connect Claude, SUBU and settings." },
   faq: { path: "/faq", title: "Questions and answers · UpdateAlready", description: "Answers about UpdateAlready: getting started, version history, where your data lives, SUBU and teams." },
   privacy: { path: "/privacy", title: "Privacy · UpdateAlready", description: "What stays on your device, what leaves it and when." },
@@ -83,7 +84,7 @@ ${body.trim()}
 <footer class="site-footer">
 <div class="w-wrap cols">
 <div class="about"><a class="brand" href="/">${brand}</a><p>Your work, versioned. On your own device, encrypted.</p>${email}</div>
-<nav aria-label="Product"><p class="w-mono">01 Product</p>${list([["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "All features"], ["/subu", "Meet SUBU"], ["/widgets", "Widgets"], ["/#download", "Get the app"]])}</nav>
+<nav aria-label="Product"><p class="w-mono">01 Product</p>${list([["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "All features"], ["/subu", "Meet SUBU"], ["/widgets", "Widgets"], ["/enterprise", "Enterprise"], ["/#download", "Get the app"]])}</nav>
 <nav aria-label="Legal"><p class="w-mono">02 Legal</p>${list([["/privacy", "Privacy"], ["/terms", "Terms"], ["/delete-account", "Delete account"]])}</nav>
 <nav aria-label="Help"><p class="w-mono">03 Help</p>${list([["/help", "Help centre"], ["/faq", "FAQ"], ["/support", "Support"]])}</nav>
 </div>
