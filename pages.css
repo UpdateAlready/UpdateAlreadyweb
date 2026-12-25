@@ -1,0 +1,30 @@
+/* Every page other than home, in the light design of the home page (Dec 2026). Loaded after home.css. */
+
+/* Headings: the home page's bold Inter */
+main h1,main h2,main h3{font-family:Inter,"Segoe UI Variable",system-ui,sans-serif !important;font-weight:800 !important;letter-spacing:-.045em !important;color:#1D1D1F}
+
+/* Text that was pale grey on black: ink at 66 % */
+.f-why,.pv-sub,.pv-text,.f-how li span,.pv-card span,.pv-list p,.pv-feat dd,.f-points li span:not([class]){color:rgba(29,29,31,.66) !important}
+.pv-lead{color:#1D1D1F !important}
+.w-hero-app .w-badge-green,.wg-tag{color:#1E7B3A !important}
+.s-points li,.s-arrow{color:#B4380F !important}
+.w-files li:last-child{color:#C0392B !important}
+.f-mono{color:#0018F2}
+
+/* Cards that were near-black: white wireframe cards, as on the home page */
+.pv-card,.pv-list li,.pv-feat,.f-points li,.wg-facts li{background:#FFFFFF !important;border:2px solid #E8E8EA !important;box-shadow:0 8px 24px rgba(0,0,0,.06);color:#1D1D1F}
+.f-points li:hover,.pv-card:hover{background:#F5F5F7 !important;border-color:#D8D8DC !important}
+.f-pt-n{box-shadow:0 0 0 3px #FFFFFF}
+.f-points .f-pt-n{background:rgba(0,24,242,.06);border-color:rgba(0,24,242,.25);color:#0018F2}
+.f-points li::before{border-color:#0018F2}
+.f-points li:not(:last-child)::after{background:rgba(0,24,242,.18)}
+.f-points li:last-child::before,.f-points li:hover::before{background:#0018F2;border-color:#C9D0FF;box-shadow:0 0 0 4px rgba(0,24,242,.12)}
+.f-pt-ic,.pv-ic{background:rgba(0,24,242,.06) !important;color:#0018F2 !important;box-shadow:inset 0 0 0 1px rgba(0,24,242,.16) !important}
+
+/* Screenshot frames: the home page's white frame instead of the orange glow */
+.f-frame{background:#FFFFFF !important;border:2px solid #E8E8EA !important;box-shadow:0 8px 24px rgba(0,0,0,.08) !important}
+.f-pin b{background:#0018F2}
+.f-tip{background:#FFFFFF;color:#1D1D1F;border:1px solid #E8E8EA}
+
+/* Section bands: plain white; the grid stays on the home page's alternate sections and the footer */
+.f-page>section,main>section.f-wrap{background-image:none !important;border-top:0 !important}

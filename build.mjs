@@ -61,13 +61,13 @@ const layout = (key, body) => {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UpdateAlready">${key === "404" ? '\n<meta name="robots" content="noindex">' : ""}${GOOGLE_SITE_VERIFICATION && key === "index" ? `\n<meta name="google-site-verification" content="${esc(GOOGLE_SITE_VERIFICATION)}">` : ""}${key === "index" ? `\n<script type="application/ld+json">${JSON.stringify(LD)}</script>` : ""}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="${key === "index" ? "#FFFFFF" : "#0b0b0c"}">
-<meta name="color-scheme" content="${key === "index" ? "light" : "dark"}">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${key === "index" ? "/home.css" : "/site.css"}">
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -103,8 +103,8 @@ for (const key of Object.keys(PAGES)) {
   await writeFile(`public/${key}.html`, layout(key, body));
 }
 await cp("assets", "public/assets", { recursive: true });
-await cp("site.css", "public/site.css");
-await cp("home.css", "public/home.css"); // home page: light design from the design canvas (Dec 2026)
+// One stylesheet for every page: home.css is the light design from the design canvas (Dec 2026), pages.css carries the other pages onto it.
+await writeFile("public/site.css", (await readFile("home.css", "utf8")) + "\n" + (await readFile("pages.css", "utf8")));
 for (const file of await readdir("root")) await cp(`root/${file}`, `public/${file}`);
 const urls = Object.entries(PAGES).filter(([k]) => k !== "404").map(([, p]) => `${SITE}${p.path === "/" ? "/" : p.path}`);
 await writeFile("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
