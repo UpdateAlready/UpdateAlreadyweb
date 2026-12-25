@@ -28,3 +28,5 @@ main h1,main h2,main h3{font-family:Inter,"Segoe UI Variable",system-ui,sans-ser
 
 /* Section bands: plain white; the grid stays on the home page's alternate sections and the footer */
 .f-page>section,main>section.f-wrap{background-image:none !important;border-top:0 !important}
+/* Step boxes fill the content width, like the screenshot frames above them (owner, Dec 2026). */
+.f-points{max-width:none}
