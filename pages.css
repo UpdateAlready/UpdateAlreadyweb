@@ -30,3 +30,35 @@ main h1,main h2,main h3{font-family:Inter,"Segoe UI Variable",system-ui,sans-ser
 .f-page>section,main>section.f-wrap{background-image:none !important;border-top:0 !important}
 /* Step boxes fill the content width, like the screenshot frames above them (owner, Dec 2026). */
 .f-points{max-width:none}
+
+/* Motion on every page (ux-motion). CSS only: the site's CSP runs no scripts. Off under prefers-reduced-motion. */
+/* Page entrance, once per visit: eyebrow, title, intro and jump links in a 60 ms stagger, ease-out, under 300 ms in all. */
+@media (prefers-reduced-motion:no-preference){
+  main:not(:has(.ca-hero)) :is(h1, :has(+ h1), h1 + *, h1 + * + *, h1 + * + * + *){animation:ca-rise 450ms cubic-bezier(.16,1,.3,1) both}
+  main:not(:has(.ca-hero)) h1{animation-delay:60ms}
+  main:not(:has(.ca-hero)) h1 + *{animation-delay:120ms}
+  main:not(:has(.ca-hero)) h1 + * + *,main:not(:has(.ca-hero)) h1 + * + * + *{animation-delay:180ms}
+}
+/* Press feedback within 100 ms: small and quick for frequent actions. */
+.f-pill,.f-jump,.pv-go,.s-sug,.q-group summary,.w-faq summary{transition:transform 120ms cubic-bezier(.16,1,.3,1),background-color 150ms,border-color 150ms,box-shadow 150ms}
+.f-pill:active,.f-jump:active,.pv-go:active,.s-sug:active{transform:scale(.97)}
+/* Cards lift a little on hover (ease-out, 200 ms) so they read as touchable. */
+.f-points li,.pv-feat,.pv-card,.pv-list li,.wg-facts li,.s-card{transition:transform 200ms cubic-bezier(.16,1,.3,1),box-shadow 200ms cubic-bezier(.16,1,.3,1),border-color 250ms,background-color 250ms}
+.f-points li:hover,.pv-feat:hover,.pv-card:hover,.pv-list li:hover,.wg-facts li:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.10) !important}
+/* Screenshot frames settle in as they scroll into view; their pins then pop in on their own stagger. */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .f-frame,.f-how,.f-points li,.pv-feat,.pv-card,.pv-list li,.wg-facts li,.s-row,.s-card,.s-step,.q-group,.cl,.pv-sec>h2,.f-section>h2,.f-why{
+      animation:ca-rise cubic-bezier(.16,1,.3,1) both;animation-timeline:view();animation-range:entry 0% entry 30%}
+  }
+}
+/* FAQ answers open in 250 ms (ease-out) and close faster, in 120 ms (ease-in). */
+details::details-content{block-size:0;overflow:clip;transition:block-size 120ms cubic-bezier(.7,0,.84,0),content-visibility 120ms allow-discrete}
+details[open]::details-content{block-size:auto;transition-duration:250ms;transition-timing-function:cubic-bezier(.16,1,.3,1)}
+details summary::marker{transition:color 150ms}
+@media (prefers-reduced-motion:reduce){
+  main:not(:has(.ca-hero)) :is(h1, :has(+ h1), h1 + *, h1 + * + *, h1 + * + * + *),.f-frame,.f-how,.f-points li,.pv-feat,.pv-card,.pv-list li,.wg-facts li,.s-row,.s-card,.s-step,.q-group,.cl,.pv-sec>h2,.f-section>h2,.f-why{animation:none !important}
+  .f-pill:active,.f-jump:active,.pv-go:active,.s-sug:active{transform:none}
+  .f-points li:hover,.pv-feat:hover,.pv-card:hover,.pv-list li:hover,.wg-facts li:hover{transform:none}
+  details::details-content{transition:none}
+}
