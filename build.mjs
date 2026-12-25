@@ -11,13 +11,14 @@ const SUPPORT_EMAIL = "";
 const PAGES = {
   index: { path: "/", title: "UpdateAlready — your work, versioned", description: "UpdateAlready saves each update to a task as a version you can compare, branch, merge and finalize. For Windows and Mac, with iPad and Android tablets." },
   "features/versions": { path: "/features/versions", title: "Version history · UpdateAlready", description: "Every update becomes a version: branch, connect, merge and see the whole story as a map." },
-  "features/canvas": { path: "/features/canvas", title: "Canvas & presentations · UpdateAlready", description: "An open canvas next to your version history, and presentations straight from it." },
-  "features/planning": { path: "/features/planning", title: "Tasks & planning · UpdateAlready", description: "Upcoming, schedules with your calendars, and focus sessions." },
-  "features/pages": { path: "/features/pages", title: "Pages, tables & documents · UpdateAlready", description: "Pages with live data tables, statistics and graphs, and documents you can read and annotate." },
-  "features/teams": { path: "/features/teams", title: "Teams · UpdateAlready", description: "Optional team sync: share only the projects you choose." },
+  "features/canvas": { path: "/features/canvas", title: "Canvas & presentations · UpdateAlready", description: "An open canvas with notes, drawing, picture editing and export, and presentations straight from it." },
+  "features/planning": { path: "/features/planning", title: "Tasks & planning · UpdateAlready", description: "Task views with a properties panel, timeline, milestones, cycles, time tracking, workflows and rules, schedules and focus sessions." },
+  "features/pages": { path: "/features/pages", title: "Pages, tables & documents · UpdateAlready", description: "Pages with databases, a wiki, comments and page versions, live data tables, statistics and graphs, and documents you can annotate." },
+  "features/teams": { path: "/features/teams", title: "Teams & integrations · UpdateAlready", description: "Optional team sync, guests and private sections, import from other tools, GitHub, Sentry and Slack, and Connect Claude." },
   "features/privacy": { path: "/features/privacy", title: "Privacy & personalisation · UpdateAlready", description: "An encrypted vault on your device, an optional password, and a workspace that looks the way you like." },
   subu: { path: "/subu", title: "Meet SUBU, your assistant · UpdateAlready", description: "SUBU, the assistant inside UpdateAlready: ask about your work, learn the app, plan your day and approve suggested changes." },
   widgets: { path: "/widgets", title: "Widgets · UpdateAlready", description: "Widgets sit beside your work in UpdateAlready. The Focus timer is the first, and more widgets are coming." },
+  help: { path: "/help", title: "Help centre · UpdateAlready", description: "Step-by-step help for UpdateAlready: tasks and versions, task views, planning, pages and wiki, canvas, teams, import, Connect Claude, SUBU and settings." },
   faq: { path: "/faq", title: "Questions and answers · UpdateAlready", description: "Answers about UpdateAlready: getting started, version history, where your data lives, SUBU and teams." },
   privacy: { path: "/privacy", title: "Privacy · UpdateAlready", description: "What stays on your device, what leaves it and when." },
   terms: { path: "/terms", title: "Terms · UpdateAlready", description: "The terms for using UpdateAlready." },
@@ -25,7 +26,7 @@ const PAGES = {
   "delete-account": { path: "/delete-account", title: "Delete your account · UpdateAlready", description: "How to delete your UpdateAlready team account and its data." },
   404: { path: "/404", title: "Page not found · UpdateAlready", description: "This page does not exist." },
 };
-const NAV = [["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "Features"], ["/subu", '<img src="/assets/subu.svg" alt="" width="20" height="20" class="nav-subu">SUBU'], ["/privacy", "Privacy"], ["/support", "Support"]];
+const NAV = [["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "Features"], ["/subu", '<img src="/assets/subu.svg" alt="" width="20" height="20" class="nav-subu">SUBU'], ["/privacy", "Privacy"], ["/help", "Help"]];
 const LD = {
   "@context": "https://schema.org",
   "@graph": [
@@ -84,7 +85,7 @@ ${body.trim()}
 <div class="about"><a class="brand" href="/">${brand}</a><p>Your work, versioned. On your own device, encrypted.</p>${email}</div>
 <nav aria-label="Product"><p class="w-mono">01 Product</p>${list([["/#how", "How it works"], ["/#tour", "The app"], ["/#features", "All features"], ["/subu", "Meet SUBU"], ["/widgets", "Widgets"], ["/#download", "Get the app"]])}</nav>
 <nav aria-label="Legal"><p class="w-mono">02 Legal</p>${list([["/privacy", "Privacy"], ["/terms", "Terms"], ["/delete-account", "Delete account"]])}</nav>
-<nav aria-label="Help"><p class="w-mono">03 Help</p>${list([["/support", "Support"], ["/faq", "FAQ"]])}</nav>
+<nav aria-label="Help"><p class="w-mono">03 Help</p>${list([["/help", "Help centre"], ["/faq", "FAQ"], ["/support", "Support"]])}</nav>
 </div>
 <div class="w-wrap base"><span>© ${new Date().getFullYear()} Scicatalyst Studios</span><span>UpdateAlready is free during the beta.</span></div>
 </footer>

@@ -2,21 +2,23 @@
   <section class="f-wrap q-hero">
     <p class="f-mono" style="margin: 0; font-size: 13px; color: #0018F2">Help</p>
     <h1>Questions and answers</h1>
-    <p class="q-lead">Everything people usually ask about UpdateAlready: getting started, versions, your data, SUBU and teams.</p>
+    <p class="q-lead">Everything people usually ask about UpdateAlready: getting started, versions, planning, your data, teams and connected tools. Looking for step-by-step instructions? See the <a href="/help">Help centre</a>.</p>
     <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 28px">
       <a class="f-jump" href="#getting-started">Getting started</a>
       <a class="f-jump" href="#versions">Versions</a>
+      <a class="f-jump" href="#planning">Planning</a>
       <a class="f-jump" href="#your-data">Your data</a>
       <a class="f-jump" href="#subu-and-teams">SUBU and teams</a>
+      <a class="f-jump" href="#tools">Other tools</a>
     </div>
   </section>
   <div class="f-wrap q-body">
       <section id="getting-started" class="q-group" aria-label="Getting started">
         <h2 class="q-h">Getting started</h2>
         <div class="w-faq">
-          <details><summary>What is UpdateAlready?</summary><p>A task app built around version history. Each time you save an update to a task, it becomes a numbered version with what changed and your next step. You can branch into other paths, compare any two versions, merge them and mark the one you keep as finalized. Pages, canvas, tables, LaTeX, calendar and team chat all feed into the same history. <a href="/features/versions">See version history →</a></p></details>
+          <details><summary>What is UpdateAlready?</summary><p>A task app built around version history. Each time you save an update to a task, it becomes a numbered version with what changed and your next step. You can branch into other paths, compare any two versions, merge them and mark the one you keep as finalized. Tasks come with a properties panel, a timeline, cycles and time tracking, and pages, canvas, tables, LaTeX, calendar and team chat all feed into the same history. <a href="/features/versions">See version history →</a></p></details>
           <details><summary>Is UpdateAlready free?</summary><p>Yes, everything is free during the beta. If paid plans come later, they will have their own terms, and you'll be asked before anything costs money.</p></details>
-          <details><summary>Do I need an account?</summary><p>No. Everything works on your own without an account, including offline. You only sign in (with Google or Apple) if you want to share projects with a team.</p></details>
+          <details><summary>Do I need an account?</summary><p>No. Everything works on your own without an account, including offline. You only sign in (with Google, Apple or your organisation&#39;s single sign-on) if you want to share projects with a team.</p></details>
           <details><summary>Which devices and languages?</summary><p>Windows and Mac, plus iPad and Android tablets. Phones aren't supported yet. The app speaks English, German, French and Italian; your own tasks and pages stay in whatever language you write them.</p></details>
           <details><summary>Where can I download it?</summary><p>It's coming soon to the Microsoft Store, Mac App Store, App Store and Google Play. <a href="/#download">Get the app →</a></p></details>
         </div>
@@ -26,6 +28,17 @@
         <div class="w-faq">
           <details><summary>Can I lose work by saving over it?</summary><p>No. Every save adds a new version and nothing is overwritten. Editing a version keeps its earlier wording, and a deleted version can be restored from its ··· menu.</p></details>
           <details><summary>What's the difference between branch, merge and connect?</summary><p>A branch (New path) lets you try another direction without losing the first. Merge combines the texts of two or more versions into a new one and keeps the originals. Connect links versions that belong together, so a path that worked stays easy to follow. Tree branch shows all of it as a map.</p></details>
+          <details><summary>Why is a version called v2.1?</summary><p>Each saved update gets a whole number: v1.0, v2.0, v3.0. Editing a saved update counts up after the point, so editing v2.0 makes v2.1. The wording before the edit is kept.</p></details>
+          <details><summary>Do pages have versions too?</summary><p>Yes. Page history is numbered v01, v02… Save a named version, compare it with the current page and restore it from the page&#39;s ··· menu.</p></details>
+        </div>
+      </section>
+      <section id="planning" class="q-group" aria-label="Planning">
+        <h2 class="q-h">Planning</h2>
+        <div class="w-faq">
+          <details><summary>Can I plan on a timeline?</summary><p>Yes. Planning in the sidebar has a timeline (Gantt) with dependencies, plus milestones, initiatives, a roadmap and project overviews. A milestone can even wait for a version to be finalized. <a href="/features/planning#timeline">See planning →</a></p></details>
+          <details><summary>Does it do cycles or sprints?</summary><p>Yes, with a burndown, velocity across past cycles, and Complete cycle, which moves unfinished tasks to the next one.</p></details>
+          <details><summary>Can I track time?</summary><p>Start a timer on a task or log time by hand. The total shows against the estimate, and the Time report in Analytics adds it up by person or project, with CSV export. Focus sessions are separate and count only focused time.</p></details>
+          <details><summary>Can I make it fit how my team works?</summary><p>Yes: task types with their own fields, custom fields, your own workflow states with allowed moves and approvals, rules that run on events such as a version being finalized, and task and project templates.</p></details>
         </div>
       </section>
       <section id="your-data" class="q-group" aria-label="Your data">
@@ -41,14 +54,23 @@
         <h2 class="q-h">SUBU and teams</h2>
         <div class="w-faq">
           <details><summary>Does it use AI?</summary><p>Only if you turn it on. SUBU, the built-in assistant, is off by default. Once set up it can run on your computer and work offline, it only helps with your work in UpdateAlready, and you see what will be sent before anything is. <a href="/subu">Meet SUBU →</a></p></details>
-          <details><summary>What does my team see?</summary><p>Only the projects you share. Shared projects sync their tasks, versions, project pages and chat. Private pages, drafts and canvas stay on your computer. <a href="/features/teams">See Teams →</a></p></details>
+          <details><summary>What does my team see?</summary><p>Only the projects you share. Guests see only the sections they were invited to, and admins can make a section private. Shared projects sync their tasks, versions, project pages and chat. Private pages, drafts and canvas stay on your computer. <a href="/features/teams">See Teams →</a></p></details>
           <details><summary>Do I need anything extra for LaTeX?</summary><p>A TeX distribution installed on your computer, such as TeX Live or MiKTeX. UpdateAlready finds it and compiles with it, offline.</p></details>
           <details><summary>How do I delete my account?</summary><p>You only have an account if you use team sync. Delete it in the app under Teams → Online sync, or follow <a href="/delete-account">Delete your account</a>. Work on your own device stays there until you remove the app.</p></details>
         </div>
       </section>
+      <section id="tools" class="q-group" aria-label="Other tools">
+        <h2 class="q-h">Other tools</h2>
+        <div class="w-faq">
+          <details><summary>Can I move my tasks from Jira, Linear or Asana?</summary><p>Yes. Tasks → ··· → Import tasks reads files from CSV, Jira, Linear, Asana, ClickUp, GitHub Issues, Notion, Todoist and Trello. You check the columns and a preview before anything is added, and the file never leaves your device. <a href="/help#connect">How to import →</a></p></details>
+          <details><summary>Does it work with Claude?</summary><p>Yes. Settings → Developer has copy-ready setup for Claude Desktop, Claude Code, Cursor and VS Code. Claude can read your version history, and save new versions only if you turn on Allow changes. It uses your own Claude plan. <a href="/features/teams#claude">See Connect Claude →</a></p></details>
+          <details><summary>Does it connect to GitHub, Sentry or Slack?</summary><p>Paste a GitHub pull request or issue, a Sentry issue or any link into a task to see its state. Each section can post to its own Slack channel, and you see the message before it is sent.</p></details>
+          <details><summary>Can we host it ourselves?</summary><p>Yes. The team server can run on your organisation&#39;s own address, with single sign-on, and your organisation can run the web app for teammates who work in a browser.</p></details>
+        </div>
+      </section>
     <div class="q-help">
       <img src="/assets/subu.svg" alt="" width="56" height="56">
-      <div><b>Still have a question?</b><p>Ask SUBU inside the app, or see <a href="/support">Support</a>.</p></div>
+      <div><b>Still have a question?</b><p>Read the <a href="/help">Help centre</a>, ask SUBU inside the app, or see <a href="/support">Support</a>.</p></div>
     </div>
   </div>
 </div>
